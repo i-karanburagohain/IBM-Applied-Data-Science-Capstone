@@ -1,0 +1,22 @@
+SELECT DISTINCT Launch_Site FROM SPACEXTBL;
+
+SELECT Launch_Site, Date, Booster_Version FROM SPACEXTBL WHERE Launch_Site LIKE 'CCA%' LIMIT 5;
+
+SELECT SUM(PAYLOAD_MASS__KG_) AS total_kg FROM SPACEXTBL WHERE Customer LIKE '%NASA (CRS)%';
+
+SELECT AVG(PAYLOAD_MASS__KG_) AS avg_kg FROM SPACEXTBL WHERE Booster_Version LIKE 'F9 FT%';
+
+SELECT MIN(Date) AS first_ground FROM SPACEXTBL WHERE Landing_Outcome='Success (ground pad)';
+
+SELECT TRIM(Mission_Outcome) AS outcome, COUNT(*) AS n FROM SPACEXTBL GROUP BY TRIM(Mission_Outcome) ORDER BY n DESC;
+
+SELECT Booster_Version, PAYLOAD_MASS__KG_ FROM SPACEXTBL WHERE PAYLOAD_MASS__KG_=(SELECT MAX(PAYLOAD_MASS__KG_) FROM SPACEXTBL);
+
+SELECT Booster_Version, PAYLOAD_MASS__KG_, Launch_Site FROM SPACEXTBL WHERE Landing_Outcome='Success (drone ship)' AND PAYLOAD_MASS__KG_ BETWEEN 4000 AND 6000;
+
+SELECT Launch_Site, COUNT(*) AS n FROM SPACEXTBL GROUP BY Launch_Site ORDER BY n DESC;
+
+SELECT Date, Launch_Site, Booster_Version, Landing_Outcome FROM SPACEXTBL WHERE Date LIKE '2015%' AND Landing_Outcome LIKE 'Failure%drone ship%';
+
+SELECT TRIM(Landing_Outcome) AS outcome, COUNT(*) AS n FROM SPACEXTBL WHERE Date BETWEEN '2010-06-04' AND '2017-03-20' GROUP BY TRIM(Landing_Outcome) ORDER BY n DESC;
+SELECT AVG(PAYLOAD_MASS__KG_) AS avg_kg FROM SPACEXTBL WHERE Booster_Version LIKE 'F9 v1.1%';

@@ -1,0 +1,4 @@
+{'model': 'Logistic regression', 'cv': np.float64(0.8464285714285713), 'test': 0.8333333333333334, 'params': "{'model__C': 0.01}"}
+{'model': 'SVM', 'cv': np.float64(0.8214285714285714), 'test': 0.8333333333333334, 'params': "{'model__C': np.float64(0.03162277660168379), 'model__gamma': np.float64(0.001), 'model__kernel': 'linear'}"}
+{'model': 'Decision tree', 'cv': np.float64(0.8767857142857143), 'test': 0.8333333333333334, 'params': "{'model__criterion': 'gini', 'model__max_depth': 8, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 2, 'model__min_samples_split': 10, 'model__splitter': 'best'}"}
+{'model': 'KNN', 'cv': np.float64(0.8482142857142858), 'test': 0.8333333333333334, 'params': "{'model__algorithm': 'auto', 'model__n_neighbors': 10, 'model__p': 1}"}
